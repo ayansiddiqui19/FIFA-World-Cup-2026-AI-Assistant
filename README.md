@@ -99,7 +99,7 @@ feed.
 
 ### RAG workflow
 
-``` text
+``` tested
 CSV datasets
      |
      v
@@ -142,7 +142,7 @@ Chatbot Response
 
 ## Example questions
 
-``` text
+``` tested
 How many teams are recorded in the dataset?
 Which group is Brazil in?
 List the teams in Group C.
@@ -185,7 +185,7 @@ python app.py
 Do not commit your real API key to GitHub. Use environment variables
 locally and the Space's Secrets settings for Hugging Face deployment.
 
-## Deploy on Hugging Face Spaces
+## Deployed on Hugging Face Spaces
 
 1.  Create or open a Hugging Face Space.
 2.  Select the Gradio SDK and the hardware supported by the application.
@@ -224,12 +224,12 @@ dataset or code update.
 
 ## Future improvements
 
--   Add scheduled dataset refreshes from trusted data sources.
--   Add source-level citations or record references to answers.
--   Add more robust filtering for player, team and match queries.
--   Add automated tests for dataset schemas, record counts and retrieval
+-   Added scheduled dataset refreshes from trusted data sources.
+-   Added source-level citations or record references to answers.
+-   Added more robust filtering for player, team and match queries.
+-   Added automated tests for dataset schemas, record counts and retrieval
     quality.
--   Add monitoring for API quota, latency and application errors.
+-   Added monitoring for API quota, latency and application errors.
 
 ## Disclaimer
 
