@@ -1,3 +1,7 @@
+## 🚀 Live Demo
+
+[Click here to try the FIFA World Cup 2026 AI Assistant](https://huggingface.co/spaces/siddiqui19/fifa-world-cup-2026-ai-assistant)
+
 FIFA World Cup 2026 AI Assistant
 Live demo: Open the FIFA World Cup 2026 AI
 Assistant
