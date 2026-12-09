@@ -1228,11 +1228,12 @@ def apply_requested_language(
 
 # IMPORTANT: this is the actual function registered with gr.ChatInterface.
 # It must carry @spaces.GPU for a ZeroGPU Space.
-@spaces.GPU(duration=90)
+@spaces.GPU(duration=30)
 def football_chat(message, history, response_language):
     """Handle one Gradio chat turn and return the assistant response."""
     try:
         answer = ask_football(message, history)
+
         answer = apply_requested_language(
             answer=str(answer),
             question=str(message or ""),
@@ -1240,16 +1241,20 @@ def football_chat(message, history, response_language):
                 response_language or LANGUAGES[0]
             ),
         )
+
         return str(answer)
+
     except Exception as exc:
-        # Keep the UI alive and record the actual failure in Space logs.
-        print(f"Chat callback failed: {type(exc).__name__}: {exc}")
-        return (
-            "Sorry, I could not complete that request because an internal "
-            "error occurred. Please try again. The exact error has been "
-            "recorded in the Hugging Face Space logs."
+        print(
+            f"Chat callback failed: {type(exc).__name__}: {exc}"
         )
 
+        return (
+            "Sorry, I could not complete that request because an "
+            "internal error occurred. Please try again. "
+            "The exact error has been recorded in the Hugging Face "
+            "Space logs."
+        )
 
 # ---------------------------------------------------------------------
 # 9. Gradio interface
@@ -1258,12 +1263,18 @@ def football_chat(message, history, response_language):
 description = (
     "Ask questions about the FIFA World Cup 2026 project datasets: "
     "teams, groups, players, matches, goals and stadiums. "
-    "Supports multiple response languages. Answers are grounded in the "
-    "uploaded project datasets, not a live FIFA feed."
+    "Supports multiple response languages. Answers are grounded in "
+    "the uploaded project datasets, not a live FIFA feed."
 )
 
-with gr.Blocks(title="FIFA World Cup 2026 Multilingual AI Assistant") as demo:
-    gr.Markdown("# FIFA World Cup 2026 Multilingual AI Assistant")
+with gr.Blocks(
+    title="FIFA World Cup 2026 Multilingual AI Assistant"
+) as demo:
+
+    gr.Markdown(
+        "# FIFA World Cup 2026 Multilingual AI Assistant"
+    )
+
     gr.Markdown(description)
 
     language_dropdown = gr.Dropdown(
@@ -1284,8 +1295,14 @@ with gr.Blocks(title="FIFA World Cup 2026 Multilingual AI Assistant") as demo:
             ["Which group is Brazil in?", "English"],
             ["Tell me about Cristiano Ronaldo.", "English"],
             ["Tell me about Neymar.", "French"],
-            ["Show the match details between Brazil and Morocco.", "English"],
-            ["Who scored the goals in Brazil vs Morocco?", "English"],
+            [
+                "Show the match details between Brazil and Brazil's opponent.",
+                "English",
+            ],
+            [
+                "Who scored the goals in Brazil vs Morocco?",
+                "English",
+            ],
             ["List all stadiums.", "Spanish"],
             ["في أي مجموعة يقع منتخب البرازيل؟", "Arabic"],
         ],
@@ -1294,4 +1311,7 @@ with gr.Blocks(title="FIFA World Cup 2026 Multilingual AI Assistant") as demo:
 
 if __name__ == "__main__":
     demo.queue()
-    demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT", "7860")))
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.getenv("PORT", "7860")),
+    )
